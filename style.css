@@ -1,0 +1,185 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --heading-color: #383848;
+    --text-color: #9a9a9a;
+    --bg-color: #f4f2ed;
+    --primary-color: #ff6b6b;
+    /* لون مميز للحالة النشطة والتأثيرات */
+}
+
+body {
+    font-family: "Montserrat", sans-serif;
+    background-color: var(--bg-color);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 20px;
+}
+
+#menu {
+    padding: 4rem 0 2rem 0;
+}
+
+#menu .heading {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+#menu .heading h1 {
+    font-weight: 600;
+    font-size: clamp(28px, 5vw, 42px);
+    color: var(--heading-color);
+    margin-bottom: 8px;
+}
+
+#menu .heading p {
+    color: var(--text-color);
+    font-size: clamp(14px, 2vw, 16px);
+}
+
+#menu .heading .btn {
+    margin: 2.5rem 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+#menu .heading .btn .filter-btn {
+    padding: 10px 24px;
+    border-radius: 25px;
+    border: 2px solid transparent;
+    background-color: var(--heading-color);
+    color: #e6e6e6;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 500;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* تأثير التمرير الفاخر للأزرار */
+#menu .heading .btn .filter-btn:hover {
+    background-color: transparent;
+    border-color: var(--heading-color);
+    color: var(--heading-color);
+    transform: translateY(-3px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* تأثير عند الضغط المباشر على الزر */
+#menu .heading .btn .filter-btn:active {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.menu-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: clamp(20px, 4vw, 60px);
+    row-gap: 40px;
+    margin: 0 auto;
+}
+
+.col {
+    display: contents;
+}
+
+/* تم تعديل الحرف الكبير هنا ليصبح .menu-item */
+.menu-item {
+    display: flex;
+    align-items: flex-start;
+    gap: clamp(12px, 2vw, 20px);
+    transition: transform 0.3s ease;
+}
+
+/* تم تعديل الحرف الكبير هنا ليصبح .menu-item img */
+.menu-item img {
+    width: clamp(70px, 10vw, 90px);
+    height: clamp(70px, 10vw, 90px);
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    flex-shrink: 0;
+}
+
+.item-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.item-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+}
+
+.item-title-row h3 {
+    margin: 0;
+    font-size: clamp(15px, 2vw, 18px);
+    font-weight: 600;
+    color: #2b2b2b;
+}
+
+.item-title-row .price {
+    font-size: clamp(15px, 2vw, 18px);
+    font-weight: 700;
+    color: #1a1a1a;
+    flex-shrink: 0;
+}
+
+.item-content p {
+    margin: 0;
+    font-size: clamp(13px, 1.8vw, 14px);
+    color: #7a7a7a;
+    line-height: 1.5;
+}
+
+/* حاوية الكوبي رايت الفاخرة أسفل الموقع */
+footer {
+    background-color: var(--heading-color);
+    color: #e6e6e6;
+    text-align: center;
+    padding: 20px 0;
+    font-size: 14px;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+    margin-top: 4rem;
+}
+
+footer p span {
+    color: var(--primary-color);
+}
+
+/* شاشات التابلت والموبايل (Responsive Breakpoint) */
+@media (max-width: 820px) {
+    .menu-container {
+        grid-template-columns: 1fr;
+        row-gap: 35px;
+    }
+
+    #menu {
+        padding: 2rem 0;
+    }
+}
